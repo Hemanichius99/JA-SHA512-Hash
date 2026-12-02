@@ -13,6 +13,8 @@ namespace SHA512HashWpf.History
         )
     {
         private static readonly AtomicInteger algoCounter = new AtomicInteger(0);
+        public string NumberOfThreadsDisplay => NumberOfThreads == 0 ? "-" : NumberOfThreads.ToString();
+
         public AlgoRecord(string Method, float TimeInMilliseconds, int NumberOfThreads) : this(algoCounter.IncrementAndGet(), Method, TimeInMilliseconds , NumberOfThreads) { }
 
     }

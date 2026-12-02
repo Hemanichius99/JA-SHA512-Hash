@@ -6,6 +6,7 @@
     <Color x:Key="MainPanelBackgroundColor">#F5F5F5</Color>
     <Color x:Key="ResultPanelBackgroundColor">#E5E5E5</Color>
     <Color x:Key="HistoryPanelBackgroundColor">#D6D6D6</Color>
+    <Color x:Key="AverageRowBackgroundColor">#BFBFBF</Color>
     <Color x:Key="ControlBorderColor">#C0C0C0</Color>
     <Color x:Key="HistoryBorderColor">#B0B0B0</Color>
     <Color x:Key="WhiteColor">#FFFFFF</Color>
@@ -16,6 +17,7 @@
     <SolidColorBrush x:Key="MainPanelBackgroundBrush" Color="{StaticResource MainPanelBackgroundColor}" />
     <SolidColorBrush x:Key="ResultPanelBackgroundBrush" Color="{StaticResource ResultPanelBackgroundColor}" />
     <SolidColorBrush x:Key="HistoryPanelBackgroundBrush" Color="{StaticResource HistoryPanelBackgroundColor}" />
+    <SolidColorBrush x:Key="AverageRowBackgroundBrush" Color="{StaticResource AverageRowBackgroundColor}" />
     <SolidColorBrush x:Key="ControlBorderBrush" Color="{StaticResource ControlBorderColor}" />
     <SolidColorBrush x:Key="HistoryBorderBrush" Color="{StaticResource HistoryBorderColor}" />
     <SolidColorBrush x:Key="WhiteBrush" Color="{StaticResource WhiteColor}" />
