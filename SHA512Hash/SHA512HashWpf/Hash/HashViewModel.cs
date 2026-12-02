@@ -19,7 +19,7 @@ namespace SHA512HashWpf.Hash
         private int _numberOfThreads = 1;
         private bool _isAsmDllChoosen = false;
         private HashContext _hashContext;
-        // private ObservableCollection<AlgoRecord> _history;
+        private readonly HistoryService _historyService;
         public string Input
 
         {
@@ -77,13 +77,14 @@ namespace SHA512HashWpf.Hash
         public ICommand GenerateCommand { get; }
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        public ObservableCollection<AlgoRecord> History { get; } = new();
+        public ObservableCollection<AlgoRecord> History => _historyService.History;
 
         public HashViewModel()
         {
             _hashContext = new HashContext();
             HashCommand = new RelayCommand(ComputeHash);
             GenerateCommand = new RelayCommand(GenerateText);
+            _historyService = new HistoryService();
         }
         protected virtual void OnPropertyChanged(string propertyName)
         {
@@ -95,7 +96,7 @@ namespace SHA512HashWpf.Hash
                 HashResult result = _hashContext.Hash(Input, SelectedNumberOfThreads);
 
                 Output = result.Hash;
-                History.Add(new AlgoRecord(_hashContext.getMethod(), result.TimeInMilliseconds, SelectedNumberOfThreads)); // TODO na razie czas = 0,001, można później dodać pomiar czasu
+                _historyService.Add(_hashContext.getMethod(), result.TimeInMilliseconds, SelectedNumberOfThreads);
             }
             catch (Exception ex)
             {
