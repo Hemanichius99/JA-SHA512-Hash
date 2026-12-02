@@ -9,7 +9,7 @@ namespace SHA512HashWpf.Hash
 {
     internal class HashCsharp : HashStrategy
     {
-        public byte[] Hash(byte[] input, int numberOfThreads)
+        public byte[] Hash(byte[] input)
         {
             // Stałe wartości 
             // ulong = 8 bajtów

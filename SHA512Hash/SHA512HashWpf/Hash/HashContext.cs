@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Security.Cryptography;
 using System.Text;
 using System.Windows.Media;
 
@@ -19,22 +20,39 @@ namespace SHA512HashWpf.Hash
 
         public HashResult Hash(string input, int numberOfThreads)
         {
-            byte[] inputAsBytes = Encoding.UTF8.GetBytes(input); // string -> byte[]
+            string[] inputs = input.Split(' ');
+            byte[][] inputsAsBytes = new byte[inputs.Length][];
+            
+            for (int i = 0; i < inputs.Length; i++)
+            {
+                inputsAsBytes[i] = Encoding.UTF8.GetBytes(inputs[i]);
+            }
+
+            string[] outputs = new string[inputs.Length]; // tworze tablice o rozmiarze liczby inputów, aby przechowywać wyniki haszowania
 
             var stopwatch = System.Diagnostics.Stopwatch.StartNew();
 
-            byte[] hashResult = _hashStrategy.Hash(inputAsBytes, numberOfThreads); // Haszowanie, tego mierzymy czas
+            // Tutaj zaczynamy parallel;
+            Parallel.For(0, inputsAsBytes.Length,
+            new ParallelOptions { MaxDegreeOfParallelism = numberOfThreads },
+            i =>
+            {
+                outputs[i] = inputs[i] + " ---> " + Convert.ToHexString(_hashStrategy.Hash(inputsAsBytes[i]));
+
+            });
+            // Koniec parallel;
 
             stopwatch.Stop();
 
             float elapsedTime = (float)stopwatch.Elapsed.TotalMilliseconds; // czas w milisekundach
 
-            string outputAsString = Convert.ToHexString(hashResult); // byte[] -> string
+            string outputAsString = string.Join("\n", outputs);
 
             return new HashResult(outputAsString, elapsedTime);
         }
 
-        public string getMethod() { 
+        public string getMethod()
+        {
             if (_hashStrategy is HashCsharp)
             {
                 return "C#";

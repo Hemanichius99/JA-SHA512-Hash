@@ -6,7 +6,7 @@ namespace SHA512HashWpf.Hash
 {
     internal class HashAsm : HashStrategy
     {
-        public byte[] Hash(byte[] input, int numberOfThreads)
+        public byte[] Hash(byte[] input)
         {
             throw new NotImplementedException("Brak zaimplementowanego algorytmu asemblera.");
         }
