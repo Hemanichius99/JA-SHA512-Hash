@@ -20,27 +20,47 @@
             </Grid.RowDefinitions>
 
             <!-- Sekcja główna (górna) -->
-            <Border Grid.Row="0" Padding="20" Background="{StaticResource MainPanelBackgroundBrush}">
-                <StackPanel Orientation="Vertical">
-                    <Label Content="Dane wejściowe:" FontSize="14" FontWeight="Bold" Margin="0,0,0,10" Foreground="{StaticResource BlackBrush}"/>
+            <Border Grid.Row="0" Padding="20,20,20,0" Background="{StaticResource MainPanelBackgroundBrush}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
 
-                    <TextBox Text="{Binding Input, UpdateSourceTrigger=PropertyChanged}" Name="InputTextBox" Height="80" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,15" Padding="10" BorderBrush="{StaticResource ControlBorderBrush}" BorderThickness="1"/>
+                    <StackPanel Grid.Row="0" Orientation="Vertical">
+                        <Label Content="Dane wejściowe:" FontSize="14" FontWeight="Bold" Margin="0,0,0,10" Foreground="{StaticResource BlackBrush}"/>
 
-                    <Button Content="Generuj" Command="{Binding GenerateCommand}" Height="35" Margin="0,0,0,15" Background="{StaticResource BtnPrimaryBrush}" Foreground="{StaticResource WhiteBrush}" FontSize="14" FontWeight="Bold" Cursor="Hand"/>
+                        <TextBox Text="{Binding Input, UpdateSourceTrigger=PropertyChanged}" Name="InputTextBox" Height="80" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,15" Padding="10" BorderBrush="{StaticResource ControlBorderBrush}" BorderThickness="1"/>
 
-                    <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
-                        <CheckBox IsChecked="{Binding IsAsmDllChoosen}" Name="UseAsmCheckBox" VerticalAlignment="Center"/>
-                        <Label Content="Użyj asemblerowej DLL-ki" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                        <Button Content="Generuj" Command="{Binding GenerateCommand}" Height="35" Margin="0,0,0,15" Background="{StaticResource BtnPrimaryBrush}" Foreground="{StaticResource WhiteBrush}" FontSize="14" FontWeight="Bold" Cursor="Hand"/>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                            <CheckBox IsChecked="{Binding IsAsmDllChoosen}" Name="UseAsmCheckBox" VerticalAlignment="Center"/>
+                            <Label Content="Użyj asemblerowej DLL-ki" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                        </StackPanel>
+
+                        <Label Content="Wybierz liczbę wątków:" FontSize="12" Margin="0,0,0,5"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                            <Slider Name="ThreadsSlider" Value="{Binding SelectedNumberOfThreads}" Width="200" Minimum="1" Maximum="{Binding MaximumNumberOfThreads}" VerticalAlignment="Center" Margin="0,0,10,0" TickFrequency="1" IsSnapToTickEnabled="True" />
+                            <Label Name="ThreadCountLabel" Content="{Binding SelectedNumberOfThreads}" Width="30" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <Button Command="{Binding HashCommand}" Content="Haszuj!!!" Height="35" Background="{StaticResource BtnSecondaryBrush}" Foreground="{StaticResource WhiteBrush}" FontSize="14" FontWeight="Bold" Cursor="Hand"/>
                     </StackPanel>
 
-                    <Label Content="Wybierz liczbę wątków:" FontSize="12" Margin="0,0,0,5"/>
-                    <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
-                        <Slider Name="ThreadsSlider" Value="{Binding SelectedNumberOfThreads}" Width="200" Minimum="1" Maximum="{Binding MaximumNumberOfThreads}" VerticalAlignment="Center" Margin="0,0,10,0" TickFrequency="1" IsSnapToTickEnabled="True" />
-                        <Label Name="ThreadCountLabel" Content="{Binding SelectedNumberOfThreads}" Width="30" VerticalAlignment="Center"/>
-                    </StackPanel>
-
-                    <Button Command="{Binding HashCommand}" Content="Haszuj!!!" Height="35" Background="{StaticResource BtnSecondaryBrush}" Foreground="{StaticResource WhiteBrush}" FontSize="14" FontWeight="Bold" Cursor="Hand"/>
-                </StackPanel>
+                    <ProgressBar Grid.Row="1" Height="35" Margin="0,10,0,0" IsIndeterminate="{Binding IsHashing}">
+                        <ProgressBar.Style>
+                            <Style TargetType="{x:Type ProgressBar}">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsHashing}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ProgressBar.Style>
+                    </ProgressBar>
+                </Grid>
             </Border>
 
             <!-- Sekcja wyniku (dolna) -->

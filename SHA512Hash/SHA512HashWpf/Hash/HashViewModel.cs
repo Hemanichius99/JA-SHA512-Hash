@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Windows.Input;
@@ -18,6 +19,7 @@ namespace SHA512HashWpf.Hash
         private string _output = string.Empty;
         private int _numberOfThreads = 1;
         private bool _isAsmDllChoosen = false;
+        private double _progress;
         private HashContext _hashContext;
         private readonly HistoryService _historyService;
         public string Input
@@ -73,6 +75,8 @@ namespace SHA512HashWpf.Hash
                 }
             }
         }
+
+        public double Progress { get => _progress; set => SetProperty(ref _progress, value); }
         public ICommand HashCommand { get; }
         public ICommand GenerateCommand { get; }
         public event PropertyChangedEventHandler? PropertyChanged;
