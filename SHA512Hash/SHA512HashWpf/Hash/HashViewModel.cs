@@ -8,6 +8,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Text;
+using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace SHA512HashWpf.Hash
@@ -19,7 +20,7 @@ namespace SHA512HashWpf.Hash
         private string _output = string.Empty;
         private int _numberOfThreads = 1;
         private bool _isAsmDllChoosen = false;
-        private double _progress;
+        private bool _isHashing;
         private HashContext _hashContext;
         private readonly HistoryService _historyService;
         public string Input
@@ -67,6 +68,12 @@ namespace SHA512HashWpf.Hash
             get { return _isAsmDllChoosen; }
             set
             {
+                if (IsHashing)
+                {
+                    OnPropertyChanged(nameof(IsAsmDllChoosen));
+                    return;
+                }
+
                 if (_isAsmDllChoosen != value)
                 {
                     _isAsmDllChoosen = value;
@@ -76,7 +83,12 @@ namespace SHA512HashWpf.Hash
             }
         }
 
-        public double Progress { get => _progress; set => SetProperty(ref _progress, value); }
+        public bool IsHashing
+        {
+            get => _isHashing;
+            private set => SetProperty(ref _isHashing, value);
+        }
+
         public ICommand HashCommand { get; }
         public ICommand GenerateCommand { get; }
         public event PropertyChangedEventHandler? PropertyChanged;
@@ -94,17 +106,31 @@ namespace SHA512HashWpf.Hash
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
-        private void ComputeHash()
+        private async void ComputeHash()
         {
-            try {
-                HashResult result = _hashContext.Hash(Input, SelectedNumberOfThreads);
+            if (IsHashing)
+            {
+                return;
+            }
+
+            IsHashing = true;
+            try
+            {
+                string input = Input;
+                int numberOfThreads = SelectedNumberOfThreads;
+                string method = _hashContext.getMethod();
+                HashResult result = await Task.Run(() => _hashContext.Hash(input, numberOfThreads));
 
                 Output = result.Hash;
-                _historyService.Add(_hashContext.getMethod(), result.TimeInMilliseconds, SelectedNumberOfThreads);
+                _historyService.Add(method, result.TimeInMilliseconds, numberOfThreads);
             }
             catch (Exception ex)
             {
                 Output = "Błąd podczas obliczania hasha: " + ex.Message;
+            }
+            finally
+            {
+                IsHashing = false;
             }
         }
 
